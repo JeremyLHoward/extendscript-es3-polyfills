@@ -129,7 +129,7 @@
 
     //----------------------------------------------------------------------------------------------------
     //-- JSON shim install and versioning
-    check('shim installed (JSON._shimVersion is 3)', JSON._shimVersion === 3);
+    check('shim installed (JSON._shimVersion is 4)', JSON._shimVersion === 4);
 
     var installedJSON = JSON;
 
@@ -138,12 +138,12 @@
         parse: function () { return 'old'; }
     };
     ensureJSONCompatibility();
-    check('shim replaces an older unversioned JSON', JSON.stringify(1) === '1' && JSON._shimVersion === 3);
+    check('shim replaces an older unversioned JSON', JSON.stringify(1) === '1' && JSON._shimVersion === 4);
 
     JSON = {
         stringify: function () { return 'newer'; },
         parse: function () { return 'newer'; },
-        _shimVersion: 4
+        _shimVersion: 5
     };
     ensureJSONCompatibility();
     check('shim leaves a newer versioned JSON alone', JSON.stringify(1) === 'newer');

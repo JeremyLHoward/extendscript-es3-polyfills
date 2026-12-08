@@ -1,3 +1,15 @@
+
+/* =======================================================================================================
+    Extendscript ES3 Polyfills
+
+    Author:   Jeremy Howard
+    Website:  https://jeremylhoward.github.io/
+    LinkedIn: https://www.linkedin.com/in/howarddesigns/
+======================================================================================================= */
+
+
+
+
 //--------------------------------------------------------------------------------------------------------
 //-- Enables working .indexOf(), .forEach(), .map(), .filter(), and .includes() functions for arrays
 //-- Note on enumerability: ExtendScript has no reliable Object.defineProperty, so these methods are added
@@ -101,7 +113,7 @@ function enableModernArrayMethods() {
 //   uses whichever JSON was installed first, so a newer shim replaces any older or unversioned one,
 //   no matter which script ran first. A native JSON implementation is never replaced.
 function ensureJSONCompatibility() {
-    var SHIM_VERSION = 3;
+    var SHIM_VERSION = 4;
 
     if (typeof JSON === 'undefined' || JSON === null) {
         JSON = {};
@@ -140,8 +152,8 @@ function ensureJSONCompatibility() {
 
 
     //-- stringify
-    //-- space (indent) is supported. replacer is not: ExtendScript code rarely needs it, and it roughly
-    //   doubles the size of the serializer. Add it here if you require it.
+    //-- space (indent) is supported. replacer is not: no project has needed it, and it roughly doubles
+    //   the size of the serializer. Add it here if a project requires it.
     JSON.stringify = function (value, replacer, space) {
         //-- Save outer state so a toJSON() that calls JSON.stringify can't corrupt the call in progress
         var savedGap    = gap;
@@ -319,9 +331,10 @@ function ensureJSONCompatibility() {
                     partial.push(str(i, value) || 'null');
                 }
 
+                //-- the inner conditional is parenthesized: ExtendScript groups chained conditionals from the left
                 result = (!partial.length) ? '[]'
-                    : (gap) ? '[\n' + gap + partial.join(',\n' + gap) + '\n' + mind + ']'
-                    : '[' + partial.join(',') + ']';
+                    : ((gap) ? '[\n' + gap + partial.join(',\n' + gap) + '\n' + mind + ']'
+                    : '[' + partial.join(',') + ']');
             } else {
                 for (var key in value) {
                     if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
@@ -333,8 +346,8 @@ function ensureJSONCompatibility() {
                 }
 
                 result = (!partial.length) ? '{}'
-                    : (gap) ? '{\n' + gap + partial.join(',\n' + gap) + '\n' + mind + '}'
-                    : '{' + partial.join(',') + '}';
+                    : ((gap) ? '{\n' + gap + partial.join(',\n' + gap) + '\n' + mind + '}'
+                    : '{' + partial.join(',') + '}');
             }
         } finally {
             stack.pop();

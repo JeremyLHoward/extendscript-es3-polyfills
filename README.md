@@ -1,5 +1,9 @@
 # ExtendScript ES3 Polyfill Shims
 
+Version 1.0.0 · JSON shim v4
+
+[Download the latest release](https://github.com/JeremyLHoward/extendscript-es3-polyfills/releases/latest)
+
 Two small polyfills that add modern array methods and `JSON` support to Adobe ExtendScript.
 
 The ExtendScript engine used by InDesign, Illustrator, Photoshop, After Effects, and the other Creative Cloud apps is ES3-era. That means no `Array.prototype.indexOf`, `forEach`, `map`, `filter`, or `includes`, and no `JSON` object. This file fills both gaps so you can write scripts the way you would anywhere else.
@@ -41,7 +45,7 @@ Both functions are safe to call more than once. `enableModernArrayMethods()` onl
 
 **`JSON.parse` is strict.** It throws on malformed input rather than attempting to evaluate it. If you are migrating from a looser parser, or loading JSON files that were edited by hand, expect calls that used to succeed on slightly off text (a trailing comma is the usual one) to start throwing.
 
-**Shared engines.** Scripts that run in a persistent engine, such as `#targetengine 'session'`, share one `JSON` object until the host app restarts. Whichever script installs a shim first supplies `JSON` for every other script in that engine. To keep that predictable, the shim stamps itself with `JSON._shimVersion` (currently `3`). Calling `ensureJSONCompatibility()` replaces any older or unversioned shim already loaded, and leaves an equal or newer one alone, regardless of which script ran first. When you test a new version of the shim in a persistent engine, restart the host app first so an older copy is not still in place.
+**Shared engines.** Scripts that run in a persistent engine, such as `#targetengine 'session'`, share one `JSON` object until the host app restarts. Whichever script installs a shim first supplies `JSON` for every other script in that engine. To keep that predictable, the shim stamps itself with `JSON._shimVersion` (currently `4`). Calling `ensureJSONCompatibility()` replaces any older or unversioned shim already loaded, and leaves an equal or newer one alone, regardless of which script ran first. When you test a new version of the shim in a persistent engine, restart the host app first so an older copy is not still in place.
 
 **`replacer` is not supported.** `JSON.stringify(value, replacer, space)` accepts the argument but ignores it. ExtendScript code rarely needs it, and it roughly doubles the size of the serializer.
 
